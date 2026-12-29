@@ -1,0 +1,533 @@
+{
+  "kpis": {
+    "total_sales": 1201681.49,
+    "avg_sales": 140.99,
+    "median_sales": 143.01,
+    "records": 8523,
+    "unique_items": 1559,
+    "unique_item_types": 16,
+    "unique_outlets": 10,
+    "avg_rating": 3.97,
+    "avg_rating_exact": 3.9659
+  },
+  "filters": {
+    "item_types": [
+      "Baking Goods",
+      "Breads",
+      "Breakfast",
+      "Canned",
+      "Dairy",
+      "Frozen Foods",
+      "Fruits and Vegetables",
+      "Hard Drinks",
+      "Health and Hygiene",
+      "Household",
+      "Meat",
+      "Others",
+      "Seafood",
+      "Snack Foods",
+      "Soft Drinks",
+      "Starchy Foods"
+    ],
+    "outlet_types": [
+      "Grocery Store",
+      "Supermarket Type1",
+      "Supermarket Type2",
+      "Supermarket Type3"
+    ],
+    "location_tiers": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "fat_contents": [
+      "Low Fat",
+      "Regular"
+    ]
+  },
+  "data_quality": {
+    "fat_content_raw_counts": {
+      "Low Fat": 5089,
+      "Regular": 2889,
+      "LF": 316,
+      "reg": 117,
+      "low fat": 112
+    },
+    "fat_content_std_counts": {
+      "Low Fat": 5517,
+      "Regular": 3006
+    },
+    "non_consumable_rows": 1599,
+    "missing_weight_raw": 1463,
+    "weight_imputed": 1459,
+    "weight_remaining_missing": [
+      {
+        "Item Identifier": "FDN52",
+        "Item Type": "Frozen Foods",
+        "Outlet Identifier": "OUT027"
+      },
+      {
+        "Item Identifier": "FDK57",
+        "Item Type": "Snack Foods",
+        "Outlet Identifier": "OUT027"
+      },
+      {
+        "Item Identifier": "FDQ60",
+        "Item Type": "Baking Goods",
+        "Outlet Identifier": "OUT019"
+      },
+      {
+        "Item Identifier": "FDE52",
+        "Item Type": "Dairy",
+        "Outlet Identifier": "OUT027"
+      }
+    ],
+    "zero_visibility_rows": 526,
+    "inconsistent_size_outlets": [
+      "OUT010",
+      "OUT017",
+      "OUT045"
+    ],
+    "inconsistent_size_rows": 2410,
+    "outlet_size_audit": [
+      {
+        "Outlet Identifier": "OUT010",
+        "Small": 57,
+        "Medium": 265,
+        "High": 233
+      },
+      {
+        "Outlet Identifier": "OUT013",
+        "Small": 0,
+        "Medium": 0,
+        "High": 932
+      },
+      {
+        "Outlet Identifier": "OUT017",
+        "Small": 368,
+        "Medium": 244,
+        "High": 314
+      },
+      {
+        "Outlet Identifier": "OUT018",
+        "Small": 0,
+        "Medium": 928,
+        "High": 0
+      },
+      {
+        "Outlet Identifier": "OUT019",
+        "Small": 528,
+        "Medium": 0,
+        "High": 0
+      },
+      {
+        "Outlet Identifier": "OUT027",
+        "Small": 0,
+        "Medium": 935,
+        "High": 0
+      },
+      {
+        "Outlet Identifier": "OUT035",
+        "Small": 930,
+        "Medium": 0,
+        "High": 0
+      },
+      {
+        "Outlet Identifier": "OUT045",
+        "Small": 326,
+        "Medium": 329,
+        "High": 274
+      },
+      {
+        "Outlet Identifier": "OUT046",
+        "Small": 930,
+        "Medium": 0,
+        "High": 0
+      },
+      {
+        "Outlet Identifier": "OUT049",
+        "Small": 0,
+        "Medium": 930,
+        "High": 0
+      }
+    ],
+    "iqr_table": [
+      {
+        "Column": "Sales",
+        "Valid N": 8523,
+        "Q1": 93.8265,
+        "Q3": 185.6437,
+        "IQR": 91.8172,
+        "Lower Bound": -43.8993,
+        "Upper Bound": 323.3695,
+        "Low Outliers": 0,
+        "High Outliers": 0,
+        "Total Flagged": 0,
+        "% Flagged": 0.0
+      },
+      {
+        "Column": "Item Weight",
+        "Valid N": 8519,
+        "Q1": 8.785,
+        "Q3": 16.85,
+        "IQR": 8.065,
+        "Lower Bound": -3.3125,
+        "Upper Bound": 28.9475,
+        "Low Outliers": 0,
+        "High Outliers": 0,
+        "Total Flagged": 0,
+        "% Flagged": 0.0
+      },
+      {
+        "Column": "Item Visibility",
+        "Valid N": 8523,
+        "Q1": 0.027,
+        "Q3": 0.0946,
+        "IQR": 0.0676,
+        "Lower Bound": -0.0744,
+        "Upper Bound": 0.196,
+        "Low Outliers": 0,
+        "High Outliers": 144,
+        "Total Flagged": 144,
+        "% Flagged": 1.69
+      },
+      {
+        "Column": "Rating",
+        "Valid N": 8523,
+        "Q1": 4.0,
+        "Q3": 4.2,
+        "IQR": 0.2,
+        "Lower Bound": 3.7,
+        "Upper Bound": 4.5,
+        "Low Outliers": 1246,
+        "High Outliers": 685,
+        "Total Flagged": 1931,
+        "% Flagged": 22.66
+      },
+      {
+        "Column": "Outlet Establishment Year",
+        "Valid N": 8523,
+        "Q1": 2014.0,
+        "Q3": 2018.0,
+        "IQR": 4.0,
+        "Lower Bound": 2008.0,
+        "Upper Bound": 2024.0,
+        "Low Outliers": 0,
+        "High Outliers": 0,
+        "Total Flagged": 0,
+        "% Flagged": 0.0
+      }
+    ]
+  },
+  "correlations": [
+    {
+      "Feature vs Sales": "Item Visibility (raw, incl. zeros)",
+      "N": 8523,
+      "Pearson r": -0.0013,
+      "Pearson p-value": 0.9034,
+      "Spearman rho": 0.0057,
+      "Linear Relationship": "None / Negligible (|r| < 0.05)"
+    },
+    {
+      "Feature vs Sales": "Item Visibility (excl. 526 zeros)",
+      "N": 7997,
+      "Pearson r": -0.0057,
+      "Pearson p-value": 0.6103,
+      "Spearman rho": 0.0008,
+      "Linear Relationship": "None / Negligible (|r| < 0.05)"
+    },
+    {
+      "Feature vs Sales": "Item Weight (raw, non-null)",
+      "N": 7060,
+      "Pearson r": 0.0271,
+      "Pearson p-value": 0.0226,
+      "Spearman rho": 0.0308,
+      "Linear Relationship": "None / Negligible (|r| < 0.05)"
+    },
+    {
+      "Feature vs Sales": "Item Weight (imputed, 4 left blank)",
+      "N": 8519,
+      "Pearson r": 0.026,
+      "Pearson p-value": 0.0165,
+      "Spearman rho": 0.0295,
+      "Linear Relationship": "None / Negligible (|r| < 0.05)"
+    },
+    {
+      "Feature vs Sales": "Rating",
+      "N": 8523,
+      "Pearson r": 0.0113,
+      "Pearson p-value": 0.2957,
+      "Spearman rho": -0.0004,
+      "Linear Relationship": "None / Negligible (|r| < 0.05)"
+    },
+    {
+      "Feature vs Sales": "Outlet Establishment Year",
+      "N": 8523,
+      "Pearson r": -0.0007,
+      "Pearson p-value": 0.9518,
+      "Spearman rho": -0.0018,
+      "Linear Relationship": "None / Negligible (|r| < 0.05)"
+    }
+  ],
+  "top_items": [
+    {
+      "Item Identifier": "FDU12",
+      "Item Type": "Baking Goods",
+      "Item Fat Content": "Regular",
+      "Records": 9,
+      "Total_Sales": 2371.01,
+      "Avg_Sales": 263.45,
+      "Avg_Rating": 4.14
+    },
+    {
+      "Item Identifier": "FDT07",
+      "Item Type": "Fruits and Vegetables",
+      "Item Fat Content": "Regular",
+      "Records": 9,
+      "Total_Sales": 2306.9,
+      "Avg_Sales": 256.32,
+      "Avg_Rating": 4.0
+    },
+    {
+      "Item Identifier": "NCQ06",
+      "Item Type": "Household",
+      "Item Fat Content": "Low Fat",
+      "Records": 9,
+      "Total_Sales": 2294.71,
+      "Avg_Sales": 254.97,
+      "Avg_Rating": 4.12
+    },
+    {
+      "Item Identifier": "FDL58",
+      "Item Type": "Snack Foods",
+      "Item Fat Content": "Regular",
+      "Records": 8,
+      "Total_Sales": 2111.65,
+      "Avg_Sales": 263.96,
+      "Avg_Rating": 3.86
+    },
+    {
+      "Item Identifier": "NCB31",
+      "Item Type": "Household",
+      "Item Fat Content": "Low Fat",
+      "Records": 8,
+      "Total_Sales": 2104.73,
+      "Avg_Sales": 263.09,
+      "Avg_Rating": 3.84
+    },
+    {
+      "Item Identifier": "FDX31",
+      "Item Type": "Fruits and Vegetables",
+      "Item Fat Content": "Regular",
+      "Records": 9,
+      "Total_Sales": 2104.46,
+      "Avg_Sales": 233.83,
+      "Avg_Rating": 4.06
+    },
+    {
+      "Item Identifier": "FDF05",
+      "Item Type": "Frozen Foods",
+      "Item Fat Content": "Low Fat",
+      "Records": 8,
+      "Total_Sales": 2103.13,
+      "Avg_Sales": 262.89,
+      "Avg_Rating": 3.9
+    },
+    {
+      "Item Identifier": "FDR59",
+      "Item Type": "Breads",
+      "Item Fat Content": "Regular",
+      "Records": 8,
+      "Total_Sales": 2096.58,
+      "Avg_Sales": 262.07,
+      "Avg_Rating": 3.79
+    },
+    {
+      "Item Identifier": "FDP28",
+      "Item Type": "Frozen Foods",
+      "Item Fat Content": "Regular",
+      "Records": 8,
+      "Total_Sales": 2087.85,
+      "Avg_Sales": 260.98,
+      "Avg_Rating": 4.21
+    },
+    {
+      "Item Identifier": "FDA04",
+      "Item Type": "Frozen Foods",
+      "Item Fat Content": "Regular",
+      "Records": 8,
+      "Total_Sales": 2072.07,
+      "Avg_Sales": 259.01,
+      "Avg_Rating": 4.15
+    }
+  ],
+  "bottom_items": [
+    {
+      "Item Identifier": "NCC55",
+      "Item Type": "Household",
+      "Item Fat Content": "Low Fat",
+      "Records": 2,
+      "Total_Sales": 72.87,
+      "Avg_Sales": 36.43,
+      "Avg_Rating": 4.0
+    },
+    {
+      "Item Identifier": "FDF38",
+      "Item Type": "Canned",
+      "Item Fat Content": "Regular",
+      "Records": 2,
+      "Total_Sales": 80.23,
+      "Avg_Sales": 40.11,
+      "Avg_Rating": 4.0
+    },
+    {
+      "Item Identifier": "FDN52",
+      "Item Type": "Frozen Foods",
+      "Item Fat Content": "Regular",
+      "Records": 1,
+      "Total_Sales": 86.92,
+      "Avg_Sales": 86.92,
+      "Avg_Rating": 4.2
+    },
+    {
+      "Item Identifier": "FDE52",
+      "Item Type": "Dairy",
+      "Item Fat Content": "Regular",
+      "Records": 1,
+      "Total_Sales": 88.95,
+      "Avg_Sales": 88.95,
+      "Avg_Rating": 4.0
+    },
+    {
+      "Item Identifier": "NCR42",
+      "Item Type": "Household",
+      "Item Fat Content": "Low Fat",
+      "Records": 3,
+      "Total_Sales": 101.07,
+      "Avg_Sales": 33.69,
+      "Avg_Rating": 4.23
+    },
+    {
+      "Item Identifier": "NCF55",
+      "Item Type": "Household",
+      "Item Fat Content": "Low Fat",
+      "Records": 3,
+      "Total_Sales": 104.06,
+      "Avg_Sales": 34.69,
+      "Avg_Rating": 4.1
+    },
+    {
+      "Item Identifier": "FDM38",
+      "Item Type": "Canned",
+      "Item Fat Content": "Regular",
+      "Records": 2,
+      "Total_Sales": 107.9,
+      "Avg_Sales": 53.95,
+      "Avg_Rating": 4.0
+    },
+    {
+      "Item Identifier": "DRL59",
+      "Item Type": "Hard Drinks",
+      "Item Fat Content": "Low Fat",
+      "Records": 2,
+      "Total_Sales": 109.36,
+      "Avg_Sales": 54.68,
+      "Avg_Rating": 3.7
+    },
+    {
+      "Item Identifier": "FDU09",
+      "Item Type": "Snack Foods",
+      "Item Fat Content": "Regular",
+      "Records": 2,
+      "Total_Sales": 109.49,
+      "Avg_Sales": 54.75,
+      "Avg_Rating": 4.15
+    },
+    {
+      "Item Identifier": "DRF51",
+      "Item Type": "Dairy",
+      "Item Fat Content": "Low Fat",
+      "Records": 3,
+      "Total_Sales": 112.15,
+      "Avg_Sales": 37.38,
+      "Avg_Rating": 4.07
+    }
+  ],
+  "findings": [
+    {
+      "title": "Total sales track record count, not higher average sales",
+      "metric": "65.5% of total sales (787,550) from 5,577 records",
+      "detail": "Supermarket Type1 leads in totals, but average sales are virtually flat across outlet types (139.80\u2013141.68), location tiers (140.87\u2013141.17), and fat content (140.71\u2013141.50)."
+    },
+    {
+      "title": "Visibility, weight, rating, and year show no linear sales link",
+      "metric": "All |r| < 0.03 with Sales",
+      "detail": "Excluding 526 zero-visibility rows, Sales vs. Visibility r = -0.0057; imputed Weight r = +0.0260; Rating r = +0.0113; Establishment Year r = -0.0007."
+    },
+    {
+      "title": "Grocery Stores trail in totals only because they carry fewer records",
+      "metric": "OUT019 avg 139.79 vs OUT027 avg 139.80",
+      "detail": "OUT010 (555 recs, avg 140.78) and OUT019 (528 recs, avg 139.79) carry ~42% fewer listings than supermarkets (926\u2013935 recs), explaining their ~42% lower average total sales."
+    },
+    {
+      "title": "Outlet Size labels are unreliable across 3 of 10 stores",
+      "metric": "2,410 rows (28.3%) affected",
+      "detail": "OUT010, OUT017, and OUT045 each contain High, Medium, and Small labels. Size-based comparisons cannot be trusted until repaired."
+    },
+    {
+      "title": "Non-consumables inflate the Low Fat share",
+      "metric": "1,599 NC rows labelled Low Fat",
+      "detail": "Health & Hygiene (520), Household (910), and Others (169) all carry the Low Fat label \u2014 a taxonomy defect."
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Repair master data before sizing decisions",
+      "finding": "3 outlets have conflicting sizes (2,410 rows); 526 zero-visibility rows; 1,599 NC rows labelled Low Fat.",
+      "action": "Assign one verified size per outlet, add an 'N/A' fat label for NC items, and audit zero-visibility tracking.",
+      "metric": "0 multi-size outlets and 0 unexplained zero-visibility or missing-weight rows in next extract."
+    },
+    {
+      "title": "Pilot high-average-sales items in under-listed stores",
+      "finding": "Item averages span 31\u2013267; top-quartile items appear in <= 3 outlets.",
+      "action": "A/B test adding 15\u201320 high-average-sales items to matched stores missing them.",
+      "metric": "Incremental total sales per outlet vs. control stores over 4\u20138 weeks."
+    },
+    {
+      "title": "Test selective assortment expansion in Grocery Stores",
+      "finding": "Grocery Stores average 541.5 recs/store vs 930.0 in Supermarkets despite comparable average sales (139.79\u2013140.78 vs mean 140.99).",
+      "action": "Pilot a curated bundle of top-listed staples (produce, snacks, household) where space permits.",
+      "metric": "Revenue per sq ft, basket value, and stockout rate pre vs. post pilot."
+    },
+    {
+      "title": "Don't over-invest in visibility without better tracking",
+      "finding": "Non-zero Visibility vs Sales correlation is -0.0057.",
+      "action": "Run a controlled placement test with impression, price, and promo logs before scaling visibility spend.",
+      "metric": "Click-to-cart conversion lift and margin impact in test vs. baseline weeks."
+    },
+    {
+      "title": "Capture date, quantity, cost, and currency fields",
+      "finding": "No transaction date, units sold, cost, profit, or currency label exist in the file.",
+      "action": "Add order_date, quantity, unit_price, unit_cost, discount, and currency at transaction level.",
+      "metric": "Weekly trends, gross margin %, and unit velocity computable in 1 reporting cycle."
+    }
+  ],
+  "limitations": [
+    "No transaction date column \u2014 time-trend analysis and forecasting are not possible (Establishment Year is an outlet attribute only).",
+    "No quantity, price, cost, or profit columns \u2014 record count is only a rough proxy for product presence, not units sold, demand, or profitability.",
+    "Currency is not specified \u2014 all Sales figures are shown without a currency symbol.",
+    "Outlet Size is inconsistent for OUT010, OUT017, and OUT045 (2,410 rows) \u2014 size-based comparisons are unreliable.",
+    "526 rows have Item Visibility = 0 and are flagged/excluded from visibility analysis.",
+    "1,463 missing Item Weight values occurred in OUT019 and OUT027; 1,459 were imputed by Item Identifier and 4 remain missing."
+  ],
+  "generated_images": [
+    "01_item_type_sales.png",
+    "02_outlet_type_location_sales.png",
+    "03_outlet_size_warning.png",
+    "04_fat_content_sales.png",
+    "05_correlations_heatmap.png",
+    "06_top_bottom_outlets.png",
+    "07_top_bottom_items.png",
+    "08_rating_visibility_quality.png"
+  ]
+}

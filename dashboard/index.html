@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlinkIT Grocery Sales Analysis — Interactive Dashboard</title>
+  <meta name="description" content="Interactive static analytics dashboard for BlinkIT Grocery Sales Analysis (solo student project on provided dataset, not affiliated with Blinkit).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">BI</div>
+        <div>
+          <h1 class="brand-title">BlinkIT Grocery Sales Analysis</h1>
+          <p class="brand-subtitle">
+            Solo student project &bull; Currency not specified (Sales shown without symbol) &bull; Not affiliated with Blinkit
+          </p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill" id="activeScopeBadge">Showing all 8,523 records</span>
+        <span class="meta-note">No date column &bull; No time trends</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Filter Bar -->
+    <section class="card filter-panel" aria-label="Dashboard filters">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="filterItemType">Item Type</label>
+          <select id="filterItemType" aria-label="Filter by Item Type">
+            <option value="ALL">All Item Types (16)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterOutletType">Outlet Type</label>
+          <select id="filterOutletType" aria-label="Filter by Outlet Type">
+            <option value="ALL">All Outlet Types (4)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterLocationTier">Location Tier</label>
+          <select id="filterLocationTier" aria-label="Filter by Location Tier">
+            <option value="ALL">All Location Tiers (3)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterFatContent">Fat Content</label>
+          <select id="filterFatContent" aria-label="Filter by Fat Content">
+            <option value="ALL">All Fat Content (2)</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="resetFiltersBtn" class="btn-reset">Reset Filters</button>
+        </div>
+      </div>
+      <p class="filter-hint" id="filterHint">
+        Every KPI, chart, and table updates together. Record count is a proxy for product presence — not units sold or demand.
+      </p>
+    </section>
+
+    <!-- Loading / Error Banner -->
+    <section id="loadingState" class="card status-card" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading dataset (8,523 records)…</p>
+    </section>
+
+    <section id="errorState" class="card status-card status-error hidden" role="alert">
+      <h2>Unable to load dashboard data</h2>
+      <p id="errorMessage">Please serve this folder over HTTP (for example, <code>python -m http.server</code>).</p>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="card status-card empty-state hidden" role="status" aria-live="polite">
+      <div class="empty-icon" aria-hidden="true">&#8709;</div>
+      <h2>No records match your selected filters</h2>
+      <p>Try broadening one or more filters to view sales, outlet, and product breakdowns.</p>
+      <button type="button" id="emptyResetBtn" class="btn-primary">Reset All Filters</button>
+    </section>
+
+    <!-- Dashboard Content -->
+    <div id="dashboardContent" class="hidden">
+      <!-- KPI Row -->
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="card kpi-card kpi-primary">
+          <span class="kpi-label">Total Sales</span>
+          <strong class="kpi-value" id="kpiTotalSales">—</strong>
+          <span class="kpi-sub" id="kpiTotalSalesSub">No currency specified</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Average Sales</span>
+          <strong class="kpi-value" id="kpiAvgSales">—</strong>
+          <span class="kpi-sub" id="kpiMedianSalesSub">Median: —</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Records</span>
+          <strong class="kpi-value" id="kpiRecords">—</strong>
+          <span class="kpi-sub" id="kpiRecordsSub">Assortment presence proxy</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Unique Items</span>
+          <strong class="kpi-value" id="kpiUniqueItems">—</strong>
+          <span class="kpi-sub" id="kpiUniqueItemsSub">Out of 1,559 total</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Average Rating</span>
+          <strong class="kpi-value" id="kpiAvgRating">—</strong>
+          <span class="kpi-sub" id="kpiRatingSub">Scale 1.0 – 5.0</span>
+        </article>
+      </section>
+
+      <!-- Insight Banner -->
+      <section class="callout-info" aria-label="Analytical note">
+        <strong>Key reading rule:</strong> Total sales closely follow <strong>record count</strong>. Average sales are nearly flat across outlet types (139.80–141.68), location tiers (140.87–141.17), and fat content (140.71–141.50). Always read totals alongside record count and average sales.
+      </section>
+
+      <!-- Charts Row 1: Item Type + Outlets -->
+      <section class="charts-grid two-col-wide">
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Sales by Item Type</h2>
+              <p class="chart-sub">Hover any bar for Total Sales, Record Count, and Average Sales</p>
+            </div>
+            <div class="metric-toggle" role="group" aria-label="Item Type metric toggle">
+              <button type="button" class="toggle-btn active" data-chart="itemType" data-metric="total">Total</button>
+              <button type="button" class="toggle-btn" data-chart="itemType" data-metric="avg">Avg</button>
+            </div>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="itemTypeChart" aria-label="Sales by Item Type bar chart" role="img"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Top &amp; Bottom Outlets</h2>
+              <p class="chart-sub">
+                <span class="dot dot-teal"></span>Supermarket &nbsp;
+                <span class="dot dot-red"></span>Grocery Store (fewer records)
+              </p>
+            </div>
+            <div class="metric-toggle" role="group" aria-label="Outlets metric toggle">
+              <button type="button" class="toggle-btn active" data-chart="outlet" data-metric="total">Total</button>
+              <button type="button" class="toggle-btn" data-chart="outlet" data-metric="avg">Avg</button>
+            </div>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="outletChart" aria-label="Top and bottom outlets chart" role="img"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts Row 2: Outlet Type + Location Tier + Fat Content -->
+      <section class="charts-grid three-col">
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Sales by Outlet Type</h2>
+              <p class="chart-sub">Total sales (bars) vs. flat avg (tooltip)</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="outletTypeChart" aria-label="Sales by Outlet Type chart" role="img"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Sales by Location Tier</h2>
+              <p class="chart-sub">Tier 3 leads total only due to 4 outlets</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="locationTierChart" aria-label="Sales by Location Tier chart" role="img"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Sales by Fat Content</h2>
+              <p class="chart-sub" id="fatContentNote">Standardized labels; includes NC rows</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="fatContentChart" aria-label="Sales by Fat Content chart" role="img"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts Row 3: Outlet Size (with warning) + Top/Bottom Items Table -->
+      <section class="charts-grid two-col-wide">
+        <article class="card chart-card card-warning-outline">
+          <div class="chart-header">
+            <div>
+              <h2>Sales by Outlet Size <span class="badge-warning">Unreliable Label</span></h2>
+              <p class="chart-sub">Do not base business decisions on Outlet Size until repaired</p>
+            </div>
+          </div>
+          <div class="warning-banner" role="note">
+            <strong>Data Quality Warning:</strong> <code>OUT010</code>, <code>OUT017</code>, and <code>OUT045</code> each appear with <em>High, Medium, and Small</em> labels simultaneously (<strong id="inconsistentRowCount">2,410</strong> affected rows in full dataset). Values are preserved as-is without silent overwriting.
+          </div>
+          <div class="chart-wrap">
+            <canvas id="outletSizeChart" aria-label="Sales by Outlet Size chart with inconsistency warning" role="img"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Top &amp; Bottom Items</h2>
+              <p class="chart-sub">Individual items ranked by Total Sales with Record Count</p>
+            </div>
+            <div class="metric-toggle" role="group" aria-label="Item table toggle">
+              <button type="button" class="toggle-btn active" id="btnTopItems">Top 8</button>
+              <button type="button" class="toggle-btn" id="btnBottomItems">Bottom 8</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item ID</th>
+                  <th>Item Type</th>
+                  <th class="num">Records</th>
+                  <th class="num">Total Sales</th>
+                  <th class="num">Avg Sales</th>
+                </tr>
+              </thead>
+              <tbody id="itemsTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Key Findings & Recommendations -->
+      <section class="card section-card" aria-labelledby="findingsHeading">
+        <div class="section-head">
+          <h2 id="findingsHeading">Key Findings &amp; Testable Recommendations</h2>
+          <p>Grounded strictly in the provided dataset. Recommendations are ideas to pilot and measure — not guaranteed gains.</p>
+        </div>
+
+        <div class="fr-grid">
+          <div>
+            <h3 class="sub-heading">Key Findings</h3>
+            <ul class="insight-list" id="findingsList"></ul>
+          </div>
+          <div>
+            <h3 class="sub-heading">Recommendations to Test</h3>
+            <div class="rec-list" id="recommendationsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Limitations -->
+      <section class="card section-card limitations-card" aria-labelledby="limitationsHeading">
+        <div class="section-head">
+          <h2 id="limitationsHeading">Data Limitations &amp; Transparency Notes</h2>
+          <p>Important boundaries to keep in mind when reading any chart or metric above.</p>
+        </div>
+        <ul class="limitations-list" id="limitationsList"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BlinkIT Grocery Sales Analysis &bull; Solo student project on a provided dataset (not affiliated with Blinkit).</span>
+      <span>Static site &bull; HTML, CSS, JavaScript &amp; Chart.js &bull; Zero backend</span>
+    </div>
+  </footer>
+</body>
+</html>
